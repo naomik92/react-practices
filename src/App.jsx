@@ -9,10 +9,18 @@ const initTasks = [
 
 function App() {
   const [tasks, setTasks] = useState(initTasks);
-  const handleTaskToggle = (id) => {
-    setTasks(initTasks);
-    console.log(id);
+  const handleTaskToggle = (selectedId) => {
+    setTasks(
+      tasks.map((task) => {
+        if (task.id === selectedId) {
+          return { ...task, completed: !task.completed };
+        } else {
+          return task;
+        }
+      }),
+    );
   };
+  console.log(tasks); //開発用コンソール検証用
   return (
     <div>
       <h1>Tasks</h1>

@@ -3,7 +3,11 @@ export default function TaskList({ tasks, onClick }) {
     <ul>
       {tasks.map((task) => (
         <li key={task.id}>
-          <input type="checkbox" onChange={() => onClick(task.id)} />
+          <input
+            type="checkbox"
+            checked={task.completed}
+            onChange={() => onClick(task.id)}
+          />
           {task.name}
         </li>
       ))}
