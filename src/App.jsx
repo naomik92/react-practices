@@ -20,11 +20,17 @@ function App() {
       }),
     );
   };
-  console.log(tasks); //開発用コンソール検証用
+  const handleTaskDelete = (selectedId) => {
+    setTasks(tasks.filter((task) => task.id !== selectedId));
+  };
   return (
     <div>
       <h1>Tasks</h1>
-      <TaskList tasks={tasks} onClick={handleTaskToggle} />
+      <TaskList
+        tasks={tasks}
+        onClick={handleTaskToggle}
+        onDelete={handleTaskDelete}
+      />
     </div>
   );
 }
