@@ -24,10 +24,17 @@ function App() {
   const handleTaskDelete = (selectedId) => {
     setTasks(tasks.filter((task) => task.id !== selectedId));
   };
+  const handleTaskAdd = (taskName) => {
+    const newTasks = [
+      ...tasks,
+      { id: crypto.randomUUID(), name: taskName, completed: false },
+    ];
+    setTasks(newTasks);
+  };
   return (
     <div>
       <h1>Tasks</h1>
-      <TaskForm />
+      <TaskForm onAdd={handleTaskAdd} />
       <TaskList
         tasks={tasks}
         onClick={handleTaskToggle}

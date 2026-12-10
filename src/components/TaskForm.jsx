@@ -1,16 +1,18 @@
 import { useState } from "react";
 
-export default function TaskForm() {
+export default function TaskForm({ onAdd }) {
   const [taskName, setTaskName] = useState("");
   const handleChange = (event) => {
     setTaskName(event.target.value);
   };
-  const displayTaskName = (taskName, event) => {
-    console.log(taskName);
-    event.preventDefault();
-  };
   return (
-    <form onSubmit={(event) => displayTaskName(taskName, event)}>
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onAdd(taskName);
+        setTaskName("");
+      }}
+    >
       <input
         placeholder="新しいタスク"
         value={taskName}
