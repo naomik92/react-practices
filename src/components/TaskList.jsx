@@ -1,15 +1,15 @@
 export default function TaskList({ tasks, onClick, onDelete }) {
   return (
     <ul>
-      {tasks.map((task) => (
-        <li key={task.id}>
+      {tasks.map(({ id, name, completed }) => (
+        <li key={id}>
           <input
             type="checkbox"
-            checked={task.completed}
-            onChange={() => onClick(task.id)}
+            checked={completed}
+            onChange={() => onClick(id)}
           />
-          {task.name}
-          <button onClick={() => onDelete(task.id)}>削除</button>
+          {name}
+          <button onClick={() => onDelete(id)}>削除</button>
         </li>
       ))}
     </ul>
