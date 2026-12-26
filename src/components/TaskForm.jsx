@@ -5,14 +5,13 @@ export default function TaskForm({ onAdd }) {
   const handleChange = (event) => {
     setTaskName(event.target.value);
   };
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    onAdd(taskName);
+    setTaskName("");
+  };
   return (
-    <form
-      onSubmit={(event) => {
-        event.preventDefault();
-        onAdd(taskName);
-        setTaskName("");
-      }}
-    >
+    <form onSubmit={handleSubmit}>
       <input
         placeholder="新しいタスク"
         value={taskName}
