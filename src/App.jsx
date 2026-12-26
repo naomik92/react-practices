@@ -3,9 +3,9 @@ import TaskList from "./components/TaskList.jsx";
 import TaskForm from "./components/TaskForm.jsx";
 
 const initTasks = [
-  { id: 1, name: "心を整える", completed: true },
-  { id: 2, name: "技を整える", completed: false },
-  { id: 3, name: "体を整える", completed: true },
+  { id: crypto.randomUUID(), name: "心を整える", completed: true },
+  { id: crypto.randomUUID(), name: "技を整える", completed: false },
+  { id: crypto.randomUUID(), name: "体を整える", completed: true },
 ];
 
 function App() {
